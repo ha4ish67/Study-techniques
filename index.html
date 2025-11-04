@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Study Techniques Arsenal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 25%, #581c87 50%, #1e1b4b 75%, #0f172a 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #f59e0b, #ef4444, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #d8b4fe;
+            font-size: 1.1rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 30px;
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #a855f7;
+        }
+
+        .stat-label {
+            color: #e9d5ff;
+            font-size: 0.9rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #d8b4fe;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .tab-btn.active {
+            background: #a855f7;
+            color: white;
+            border-color: #a855f7;
+        }
+
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .technique-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .technique-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--card-color), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .technique-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            border-color: var(--card-color);
+        }
+
+        .technique-card:hover::before {
+            opacity: 1;
+        }
+
+        .technique-card.completed {
+            border: 2px solid #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .icon-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-box {
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-flex;
+            font-size: 1.5rem;
+        }
+
+        .category-tag {
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .check-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .check-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .technique-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .technique-desc {
+            color: #d8b4fe;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            gap: 10px;
+        }
+
+        .duration {
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .difficulty {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .difficulty.easy {
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+        }
+
+        .difficulty.medium {
+            background: rgba(234, 179, 8, 0.2);
+            color: #fde047;
+        }
+
+        .difficulty.hard {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(30, 27, 75, 0.95), rgba(88, 28, 135, 0.95));
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .modal-description {
+            color: #d8b4fe;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+        }
+
+        .modal-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-label {
+            color: #e9d5ff;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .mark-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .mark-btn.completed {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+        }
+
+        .mark-btn.not-completed {
+            background: linear-gradient(135deg, #a855f7, #7c3aed);
+            color: white;
+        }
+
+        .mark-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #d8b4fe;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(168, 85, 247, 0.3);
+            border-color: #a855f7;
+            color: white;
+        }
+
+        .combo-section {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(168, 85, 247, 0.1));
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .combo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fca5a5;
+        }
+
+        .combo-list {
+            list-style: none;
+            color: #fecaca;
+        }
+
+        .combo-list li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .combo-list li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .techniques-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Ultimate Study Techniques Arsenal</h1>
+            <p>Secret methods used by top performers worldwide</p>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number" id="completedCount">0</div>
+                    <div class="stat-label">Techniques Mastered</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="totalCount">0</div>
+                    <div class="stat-label">Total Techniques</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="percentCount">0%</div>
+                    <div class="stat-label">Completion</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="filterCategory('all')">🌟 All Techniques</button>
+            <button class="tab-btn" onclick="filterCategory('cognitive')">🧠 Cognitive</button>
+            <button class="tab-btn" onclick="filterCategory('memory')">🎯 Memory</button>
+            <button class="tab-btn" onclick="filterCategory('psychological')">🧪 Psychological</button>
+            <button class="tab-btn" onclick="filterCategory('execution')">⚡ Execution</button>
+            <button class="tab-btn" onclick="filterCategory('creative')">🎨 Creative</button>
+            <button class="tab-btn" onclick="filterCategory('optimization')">💊 Optimization</button>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterDifficulty('all')">All Levels</button>
+            <button class="filter-btn" onclick="filterDifficulty('easy')">Easy</button>
+            <button class="filter-btn" onclick="filterDifficulty('medium')">Medium</button>
+            <button class="filter-btn" onclick="filterDifficulty('hard')">Hard</button>
+        </div>
+
+        <div class="techniques-grid" id="techniquesGrid"></div>
+
+        <div class="combo-section">
+            <h3 class="combo-title">🔥 SECRET COMBO - The Ultimate Stack</h3>
+            <ul class="combo-list">
+                <li><strong>Cold Shower</strong> - Instant alertness boost for 2-3 hours</li>
+                <li><strong>Pomodoro 2.0</strong> - Structured 25-min focused sessions</li>
+                <li><strong>Blank Sheet Protocol</strong> - Active recall without peeking</li>
+                <li><strong>Smell Association</strong> - Create memory triggers for exam</li>
+                <li><strong>Social Accountability</strong> - Declare goals publicly</li>
+            </ul>
+            <p style="color: #fecaca; margin-top: 15px; font-style: italic;">
+                Use ye sabko combine karke for literally unfair advantage! 😎
+            </p>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div class="modal-header" id="modalHeader"></div>
+            <div class="modal-description" id="modalDesc"></div>
+            <div class="modal-info" id="modalInfo"></div>
+            <button class="mark-btn" id="markBtn" onclick="toggleFromModal()"></button>
+        </div>
+    </div>
+
+    <script>
+        const techniques = [
+            // Cognitive Science
+            {
+                id: 1,
+                name: "Interleaving Practice",
+                icon: "🔀",
+                description: "Rotate between subjects every 20-30 minutes instead of blocking. Forces brain to constantly retrieve and discriminate between concepts, leading to deeper learning.",
+                duration: "20-30 min/subject",
+                difficulty: "medium",
+                category: "cognitive",
+                color: "#a855f7"
+            },
+            {
+                id: 2,
+                name: "Feynman Technique 2.0",
+                icon: "🎤",
+                description: "Record yourself explaining concepts as if teaching a child. Listen back - hesitations reveal weak spots you'd miss otherwise.",
+                duration: "15-20 min",
+                difficulty: "easy",
+                category: "cognitive",
+                color: "#3b82f6"
+            },
+            {
+                id: 3,
+                name: "Dual-Coding with Motion",
+                icon: "🚶",
+                description: "Create physical gestures for each concept. Walk around while studying, associating different locations with topics (method of loci + kinesthetic learning).",
+                duration: "30-45 min",
+                difficulty: "medium",
+                category: "cognitive",
+                color: "#ec4899"
+            },
+            
+            // Memory & Retention
+            {
+                id: 4,
+                name: "Zeigarnik Effect",
+                icon: "⏸️",
+                description: "Deliberately stop studying mid-topic when it's interesting. Brain remembers incomplete tasks better. Resume next session for instant recall!",
+                duration: "15-20 min",
+                difficulty: "easy",
+                category: "memory",
+                color: "#8b5cf6"
+            },
+            {
+                id: 5,
+                name: "Smell Association",
+                icon: "👃",
+                description: "Use unique smell while studying (coffee, perfume, essential oil). Use same smell during exam - scent is strongest memory trigger!",
+                duration: "All sessions",
+                difficulty: "easy",
+                category: "memory",
+                color: "#f59e0b"
+            },
+            {
+                id: 6,
+                name: "Mind Palace (Sherlock)",
+                icon: "🏰",
+                description: "Visualize your home. Place concepts in different rooms. To recall? Mentally 'walk' through house. Works like magic for lists!",
+                duration: "30 min setup",
+                difficulty: "hard",
+                category: "memory",
+                color: "#06b6d4"
+            },
+            {
+                id: 7,
+                name: "Spaced Repetition Algorithm",
+                icon: "📅",
+                description: "Review: Day 1→Day 2→Day 5→Day 12→Day 30. This specific pattern creates permanent memory!",
+                duration: "5-10 min/review",
+                difficulty: "medium",
+                category: "memory",
+                color: "#10b981"
+            },
+
+            // Psychological Tricks
+            {
+                id: 8,
+                name: "Study in Hard Mode",
+                icon: "💪",
+                description: "Uncomfortable chair, slight hunger, white noise. Brain gets challenged = better retention. Make it slightly difficult!",
+                duration: "30-60 min",
+                difficulty: "medium",
+                category: "psychological",
+                color: "#ef4444"
+            },
+            {
+                id: 9,
+                name: "The Opposite Technique",
+                icon: "🔄",
+                description: "Explain concepts in reverse. 'Why is this WRONG?' 'What if opposite was true?' Develops critical thinking.",
+                duration: "20 min",
+                difficulty: "medium",
+                category: "psychological",
+                color: "#f97316"
+            },
+            {
+                id: 10,
+                name: "Social Accountability",
+                icon: "📢",
+                description: "Tell someone daily what you'll study. Public commitment increases follow-through by 65%!",
+                duration: "2 min daily",
+                difficulty: "easy",
+                category: "psychological",
+                color: "#14b8a6"
+            },
+            {
+                id: 11,
+                name: "The Testing Effect",
+                icon: "📝",
+                description: "Test yourself BEFORE studying material. Even wrong answers prime brain to absorb correct info better!",
+                duration: "10 min",
+                difficulty: "easy",
+                category: "psychological",
+                color: "#6366f1"
+            },
+
+            // Execution Methods
+            {
+                id: 12,
+                name: "Kaizen Micro-Sessions",
+                icon: "⏱️",
+                description: "Study in 5-minute intense bursts, 8-10 times daily. Maintains peak focus, prevents burnout.",
+                duration: "5 min each",
+                difficulty: "easy",
+                category: "execution",
+                color: "#22c55e"
+            },
+            {
+                id: 13,
+                name: "Ultradian Rhythm",
+                icon: "🔄",
+                description: "90-min study cycles matching brain's natural attention rhythm, with 20-min breaks. Elite students follow this!",
+                duration: "90 min study",
+                difficulty: "medium",
+                category: "execution",
+                color: "#f97316"
+            },
+            {
+                id: 14,
+                name: "Blank Sheet Protocol",
+                icon: "📄",
+                description: "After studying, recreate everything from memory on blank paper. Don't peek! What you can't recall = next focus.",
+                duration: "30 min",
+                difficulty: "hard",
+                category: "execution",
+                color: "#ef4444"
+            },
+            {
+                id: 15,
+                name: "Pomodoro 2.0",
+                icon: "🍅",
+                description: "25min hard subject → 5min walk → 25min easy subject → 5min breathing. Pattern change = brain refresh!",
+                duration: "25 min cycles",
+                difficulty: "easy",
+                category: "execution",
+                color: "#dc2626"
+            },
+            {
+                id: 16,
+                name: "Question Storm",
+                icon: "❓",
+                description: "After studying, set 5-min timer. Write as many questions as possible. Answer next day. Self-generated questions most effective!",
+                duration: "5 min",
+                difficulty: "easy",
+                category: "execution",
+                color: "#a855f7"
+            },
+
+            // Creative Hacks
+            {
+                id: 17,
+                name: "Doodle While Learning",
+                icon: "✏️",
+                description: "Draw cartoons, diagrams, random shapes while listening. Hand movement activates different brain areas = better processing.",
+                duration: "During lectures",
+                difficulty: "easy",
+                category: "creative",
+                color: "#ec4899"
+            },
+            {
+                id: 18,
+                name: "Rubber Duck Method",
+                icon: "🦆",
+                description: "Keep toy/object. Explain every concept to it in detail. Can't explain to duck? You don't understand it!",
+                duration: "10-15 min",
+                difficulty: "easy",
+                category: "creative",
+                color: "#eab308"
+            },
+            {
+                id: 19,
+                name: "Learn While Teaching",
+                icon: "🎥",
+                description: "Record video tutorials for yourself. Pretend making YouTube videos. Speaking + teaching = 90% retention vs 10% reading!",
+                duration: "20-30 min",
+                difficulty: "medium",
+                category: "creative",
+                color: "#8b5cf6"
+            },
+            {
+                id: 20,
+                name: "Color Coding Psychology",
+                icon: "🎨",
+                description: "Red=urgent, Blue=facts, Green=examples, Yellow=doubts. Consistent colors = visual memory triggers!",
+                duration: "All sessions",
+                difficulty: "easy",
+                category: "creative",
+                color: "#f472b6"
+            },
+
+            // Brain Optimization
+            {
+                id: 21,
+                name: "Cold Showers Before Study",
+                icon: "🚿",
+                description: "5-min cold shower increases alertness for 2-3 hours. Game-changer for morning sessions!",
+                duration: "5 min",
+                difficulty: "hard",
+                category: "optimization",
+                color: "#06b6d4"
+            },
+            {
+                id: 22,
+                name: "Strategic Caffeine",
+                icon: "☕",
+                description: "Coffee/tea 30 mins BEFORE studying, not during. Peak effect arrives during study time!",
+                duration: "30 min before",
+                difficulty: "easy",
+                category: "optimization",
+                color: "#92400e"
+            },
+            {
+                id: 23,
+                name: "Power Naps (NASA Method)",
+                icon: "😴",
+                description: "20-min nap after 3-4 hours of study. Sweet spot = 15-20 min. Longer = grogginess!",
+                duration: "15-20 min",
+                difficulty: "easy",
+                category: "optimization",
+                color: "#7c3aed"
+            },
+            {
+                id: 24,
+                name: "20-20-20 Eye Rule",
+                icon: "👁️",
+                description: "Every 20 mins, look 20 feet away for 20 seconds. Eye strain = brain strain!",
+                duration: "20 sec/20 min",
+                difficulty: "easy",
+                category: "optimization",
+                color: "#0ea5e9"
+            },
+            {
+                id: 25,
+                name: "Energy Management",
+                icon: "⚡",
+                description: "Study hardest subjects during YOUR peak energy time. Morning person? Math at 8 AM. Don't fight biology!",
+                duration: "Plan daily",
+                difficulty: "medium",
+                category: "optimization",
+                color: "#f59e0b"
+            },
+
+            // Advanced
+            {
+                id: 26,
+                name: "The 2-Minute Rule",
+                icon: "⏲️",
+                description: "Can't explain topic in 2 minutes? You don't understand it. Use as litmus test!",
+                duration: "2 min test",
+                difficulty: "easy",
+                category: "cognitive",
+                color: "#10b981"
+            },
+            {
+                id: 27,
+                name: "Question Before Reading",
+                icon: "🤔",
+                description: "Before reading, write everything you DON'T know. Primes brain to hunt answers actively!",
+                duration: "5 min",
+                difficulty: "easy",
+                category: "cognitive",
+                color: "#8b5cf6"
+            },
+            {
+                id: 28,
+                name: "Purposeful Confusion",
+                icon: "😵",
+                description: "Study above-your-level material first for 15 mins. Struggle, THEN go to appropriate level. Confusion primes absorption!",
+                duration: "15 min",
+                difficulty: "hard",
+                category: "psychological",
+                color: "#dc2626"
+            },
+            {
+                id: 29,
+                name: "Pre-Sleep Encoding",
+                icon: "🌙",
+                description: "Review hardest material 10 mins before bed. Brain consolidates memories during sleep!",
+                duration: "10 min",
+                difficulty: "easy",
+                category: "optimization",
+                color: "#6366f1"
+            },
+            {
+                id: 30,
+                name: "The Why Chain",
+                icon: "🔗",
+                description: "Ask 'Why?' 5 times for every concept. Keep going deeper until fundamental understanding!",
+                duration: "10 min",
+                difficulty: "medium",
+                category: "cognitive",
+                color: "#ec4899"
+            },
+            {
+                id: 31,
+                name: "Environmental Variation",
+                icon: "🌍",
+                description: "Study same material in different locations (library, park, café). Multiple contexts = multiple retrieval pathways!",
+                duration: "Various",
+                difficulty: "easy",
+                category: "memory",
+                color: "#14b8a6"
+            },
+            {
+                id: 32,
+                name: "Anti-Distraction Bet",
+                icon: "💰",
+                description: "Keep ₹500 on table. Each distraction = ₹50 penalty to someone. Money loss = instant discipline!",
+                duration: "Study session",
+                difficulty: "medium",
+                category: "psychological",
+                color: "#f59e0b"
+            },
+            {
+                id: 33,
+                name: "Teach Before Learning",
+                icon: "🎓",
+                description: "Watch 5-min overview first. Try explaining it. THEN study in detail. Prior framework = faster learning!",
+                duration: "30 min total",
+                difficulty: "medium",
+                category: "execution",
+                color: "#3b82f6"
+            },
+            {
+                id: 34,
+                name: "No Zero Days",
+                icon: "📆",
+                description: "Even 2 minutes counts! Psychological momentum of never breaking chain > occasional intense sessions.",
+                duration: "2+ min daily",
+                difficulty: "easy",
+                category: "psychological",
+                color: "#22c55e"
+            }
+        ];
+
+        let completedTechniques = JSON.parse(localStorage.getItem('completedTechniques')) || [];
+        let currentTechnique = null;
+        let currentCategory = 'all';
+        let currentDifficultyFilter = 'all';
+
+        function updateStats() {
+            const completed = completedTechniques.length;
+            const total = techniques.length;
+            const percent = Math.round((completed / total) * 100);
+            
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('percentCount').textContent = percent + '%';
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderTechniques();
+        }
+
+        function filterDifficulty(difficulty) {
+            currentDifficultyFilter = difficulty;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderTechniques();
+        }
+
+        function renderTechniques() {
+            const grid = document.getElementById('techniquesGrid');
+            const filtered = techniques.filter(tech => {
+                const categoryMatch = currentCategory === 'all' || tech.category === currentCategory;
+                const difficultyMatch = currentDifficultyFilter === 'all' || tech.difficulty === currentDifficultyFilter;
+                return categoryMatch && difficultyMatch;
+            });
+
+            grid.innerHTML = filtered.map(tech => `
+                <div class="technique-card ${completedTechniques.includes(tech.id) ? 'completed' : ''}" 
+                     style="--card-color: ${tech.color}"
+                     onclick="openModal(${tech.id})">
+                    <div class="card-header">
+                        <div class="icon-badge">
+                            <div class="icon-box" style="background: ${tech.color}">
+                                ${tech.icon}
+                            </div>
+                            <span class="category-tag">${tech.category.toUpperCase()}</span>
+                        </div>
+                        <button class="check-btn" onclick="event.stopPropagation(); toggleComplete(${tech.id})">
+                            ${completedTechniques.includes(tech.id) ? '✅' : '⭕'}
+                        </button>
+                    </div>
+                    <h3 class="technique-name">${tech.name}</h3>
+                    <p class="technique-desc">${tech.description}</p>
+                    <div class="card-footer">
+                        <span class="duration">⏱️ ${tech.duration}</span>
+                        <span class="difficulty ${tech.difficulty}">${tech.difficulty.charAt(0).toUpperCase() + tech.difficulty.slice(1)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleComplete(id) {
+            if (completedTechniques.includes(id)) {
+                completedTechniques = completedTechniques.filter(t => t !== id);
+            } else {
+                completedTechniques.push(id);
+            }
+            localStorage.setItem('completedTechniques', JSON.stringify(completedTechniques));
+            renderTechniques();
+            updateStats();
+        }
+
+        function openModal(id) {
+            currentTechnique = techniques.find(t => t.id === id);
+            const modal = document.getElementById('modal');
+            const isCompleted = completedTechniques.includes(id);
+            
+            document.getElementById('modalHeader').innerHTML = `
+                <div class="icon-box" style="background: ${currentTechnique.color}; font-size: 2rem;">
+                    ${currentTechnique.icon}
+                </div>
+                <h2 class="modal-title">${currentTechnique.name}</h2>
+            `;
+            
+            document.getElementById('modalDesc').textContent = currentTechnique.description;
+            
+            document.getElementById('modalInfo').innerHTML = `
+                <div class="info-box">
+                    <div class="info-label">Duration</div>
+                    <div class="info-value">${currentTechnique.duration}</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Difficulty</div>
+                    <div class="info-value">${currentTechnique.difficulty.charAt(0).toUpperCase() + currentTechnique.difficulty.slice(1)}</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Category</div>
+                    <div class="info-value">${currentTechnique.category.charAt(0).toUpperCase() + currentTechnique.category.slice(1)}</div>
+                </div>
+            `;
+            
+            const markBtn = document.getElementById('markBtn');
+            markBtn.className = `mark-btn ${isCompleted ? 'completed' : 'not-completed'}`;
+            markBtn.textContent = isCompleted ? '✓ Mastered' : 'Mark as Tried';
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function toggleFromModal() {
+            if (currentTechnique) {
+                toggleComplete(currentTechnique.id);
+                openModal(currentTechnique.id);
+            }
+        }
+
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+
+        // Initialize
+        renderTechniques();
+        updateStats();
+    </script>
+</body>
+</html>
